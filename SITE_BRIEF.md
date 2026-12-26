@@ -51,6 +51,8 @@ Create a single destination template for the seven markets. Give each published 
 - **Urgent cases:** Distinguish reconsideration, appeal and judicial review. An inquiry does not initiate proceedings or preserve a deadline. Direct visitors with imminent deadlines to an authorized professional promptly. Describe Canadian Federal Court representation through qualified counsel only after the arrangement is verified.
 - Avoid approval, passport, scholarship, employment, LMIA and processing-time guarantees. Publish proof, testimonials, partner names and licence badges only with verification and permission.
 
+The seven service guides and seven destination guides share the same Great Lakes delivery scope. The private preview publishes education, introductory calls, administrative review and referral discussion. No individual provider is assigned to regulated advice, filing or representation for any service or destination. The page-level dates record an editorial check of the linked official sources.
+
 Official Canadian starting points: [IRCC on immigration representatives](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/learn-about-representatives.html) and [Federal Court guide to immigration judicial review](https://www-u.fct-cf.gc.ca/en/pages/representing-yourself/practice-guides/how-to-file-an-application-for-leave-and-for-judicial-review-immigration). Verify actual program facts and regulator rules for each jurisdiction before publication.
 
 ## Page and booking requirements

@@ -18,11 +18,18 @@ export const navigation = [
   { href: '/services/', label: 'Services' },
   { href: '/destinations/', label: 'Destinations' },
   { href: '/refusals-and-appeals/', label: 'Refusals & Appeals' },
+  { href: '/resources/', label: 'Resources' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 
+export const delivery = {
+  available: 'Great Lakes offers general immigration information, referral discussion and administrative review of your document inventory against a checklist you provide.',
+  professionalSupport: 'Ask an appropriately authorized professional for case-specific advice, help filing an application, or representation.',
+};
+
 export const booking = {
+  reviewed: '2026-12-26',
   minimumNoticeHours: 24,
   changeCutoffHours: 12,
   advanceWindow: 'one month',

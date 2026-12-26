@@ -1,0 +1,28 @@
+---
+import { sources, type SourceId } from '../data/sources';
+interface Props {
+  caption: string;
+  headings: readonly [string, string];
+  rows: readonly { title: string; description: string; source?: SourceId }[];
+}
+const { caption, headings, rows } = Astro.props;
+---
+<table class="comparison-table">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      {headings.map((heading) => <th scope="col">{heading}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map(({ title, description, source }) => (
+      <tr>
+        <th scope="row">{title}</th>
+        <td>
+          {description}
+          {source && <a class="table-source" href={sources[source].url}>{sources[source].label}</a>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

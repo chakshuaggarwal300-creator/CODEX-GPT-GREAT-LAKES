@@ -4,7 +4,7 @@ import BookingLink from './BookingLink.astro';
 import Wordmark from './Wordmark.astro';
 
 const { pathname } = Astro.url;
-const current = (href: string) => pathname === href ? 'page' : undefined;
+const current = (href: string) => pathname === href ? 'page' : pathname.startsWith(href) ? 'location' : undefined;
 ---
 <header class="site-header">
   <div class="shell header-inner">

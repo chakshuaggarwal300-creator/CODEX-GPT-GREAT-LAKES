@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: readonly { id: string; title: string; description: string; href: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="guide-directory">
+  {items.map(({ id, title, description, href }) => (
+    <li id={id}>
+      <a class="goal-card directory-card" href={href}>
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </a>
+    </li>
+  ))}
+</ul>

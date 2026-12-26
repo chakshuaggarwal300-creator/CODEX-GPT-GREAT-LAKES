@@ -57,7 +57,7 @@ import { site } from '../data/site';
       <ul class="goal-grid">
         {services.map(({ id, label, summary }) => (
           <li>
-            <a class="goal-card" href={`/services/#${id}`}>
+            <a class="goal-card" href={`/services/${id}/`}>
               <h3>{label}</h3>
               <p>{summary}</p>
             </a>
@@ -83,7 +83,7 @@ import { site } from '../data/site';
       </div>
       <ul class="destination-list">
         {destinations.map(({ id, name, note }) => (
-          <li><a href={`/destinations/#${id}`}>{name}{note && <small>{note}</small>}</a></li>
+          <li><a href={`/destinations/${id}/`}>{name}{note && <small>{note}</small>}</a></li>
         ))}
       </ul>
       <Image

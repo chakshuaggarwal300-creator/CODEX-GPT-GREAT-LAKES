@@ -1,9 +1,11 @@
 export const destinations = [
-  { id: 'canada', name: 'Canada', authority: 'Immigration, Refugees and Citizenship Canada', url: 'https://www.canada.ca/en/services/immigration-citizenship.html' },
-  { id: 'united-states', name: 'United States', authority: 'U.S. Department of State', url: 'https://travel.state.gov/content/travel/en/us-visas.html' },
-  { id: 'united-kingdom', name: 'United Kingdom', authority: 'GOV.UK', url: 'https://www.gov.uk/browse/visas-immigration' },
-  { id: 'united-arab-emirates', name: 'United Arab Emirates', note: 'Including Dubai', authority: 'UAE Government Portal', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id' },
-  { id: 'germany', name: 'Germany', authority: 'Make it in Germany', url: 'https://www.make-it-in-germany.com/en/visa-residence' },
-  { id: 'australia', name: 'Australia', authority: 'Department of Home Affairs', url: 'https://immi.homeaffairs.gov.au/' },
-  { id: 'new-zealand', name: 'New Zealand', authority: 'Immigration New Zealand', url: 'https://www.immigration.govt.nz/' },
-];
+  { id: 'canada', name: 'Canada', note: undefined, summary: 'Visitor documents, study and work permits, Express Entry and family sponsorship.' },
+  { id: 'united-states', name: 'United States', note: undefined, summary: 'Business and tourism visits, academic and vocational study, employer petitions and family immigration.' },
+  { id: 'united-kingdom', name: 'United Kingdom', note: undefined, summary: 'Standard Visitor activities, sponsored study and work, family routes and Innovator Founder endorsement.' },
+  { id: 'united-arab-emirates', name: 'United Arab Emirates', note: 'Including Dubai', summary: 'Visit and residence options, employment sponsorship and family residence, including Dubai.' },
+  { id: 'germany', name: 'Germany', note: undefined, summary: 'Study and training, qualified employment, the EU Blue Card and self-employment.' },
+  { id: 'australia', name: 'Australia', note: undefined, summary: 'Visitor and student visas, employer-supported work and SkillSelect expressions of interest.' },
+  { id: 'new-zealand', name: 'New Zealand', note: undefined, summary: 'Visitor and student options, accredited employers, skilled residence and post-study work.' },
+] as const;
+
+export type DestinationId = typeof destinations[number]['id'];

@@ -1,0 +1,15 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { destinationGuides } from '../../data/destination-guides';
+import { destinations } from '../../data/destinations';
+
+export function getStaticPaths() {
+  return destinations.map(({ id, name }) => ({
+    params: { slug: id },
+    props: { title: name, guide: destinationGuides[id] },
+  }));
+}
+
+const { title, guide } = Astro.props;
+---
+<GuideLayout title={title} guide={guide} parent={{ href: '/destinations/', label: 'Destinations' }} />

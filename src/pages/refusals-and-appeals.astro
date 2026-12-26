@@ -1,22 +1,52 @@
 ---
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ConsultationCallout from '../components/ConsultationCallout.astro';
+import FaqList from '../components/FaqList.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import PublishedScope from '../components/PublishedScope.astro';
+import SourceList from '../components/SourceList.astro';
 import ContentLayout from '../layouts/ContentLayout.astro';
-
-const ircc = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/learn-about-representatives.html';
+import { contentReviewDate, sources } from '../data/sources';
 ---
-<ContentLayout title="Refusals & Appeals" description="Find a starting point after a refusal, a procedural fairness letter or another time-sensitive immigration decision.">
+<ContentLayout title="Refusals & Appeals" description="Start with the letter and the deadline. Learn what to ask about after a refusal or before responding to a procedural fairness request.">
+  <p slot="intro-meta" class="eyebrow guide-label">Educational guide</p>
   <aside class="callout deadline">
     <div>
-      <h2>If a deadline is close</h2>
-      <p>Contact a professional authorized for your jurisdiction promptly. An inquiry or appointment with Great Lakes does not start proceedings or preserve a deadline.</p>
+      <h2>If a deadline is close, get help promptly</h2>
+      <p>Contact a professional authorized to handle the matter in the relevant jurisdiction. An inquiry or appointment with Great Lakes does not start proceedings or preserve a deadline.</p>
     </div>
+    <a class="text-link" href={sources['ca-verify'].url}>Check a Canadian representative</a>
   </aside>
-  <section class="reading-column">
-    <h2>Prepare for a referral discussion</h2>
-    <p>Keep the decision or request, the date you received it and any stated response deadline. If you book a call, you can describe the type of letter and key dates. Keep the letter itself and other case records out of the booking form.</p>
-    <h2>Ask about the options</h2>
-    <p>Depending on the decision, an authorized professional can explain whether reapplying, asking the original decision-maker to reconsider, seeking an eligible appeal or applying for judicial review is available. An appeal and judicial review have different purposes and procedures.</p>
-    <h2>Find an authorized representative</h2>
-    <p><a class="text-link" href={ircc}>IRCC’s guide to immigration and citizenship representatives</a></p>
-    <a class="button" href="/consultations/">View referral discussion options</a>
+  <section class="editorial-section" aria-labelledby="timeline-title">
+    <h2 id="timeline-title">Organize the decision and timeline</h2>
+    <ProcessSteps steps={[
+      { title: 'Identify what you received', description: 'Separate a final refusal from a request for information or a procedural fairness letter. A fairness letter may give you a chance to answer concerns before a decision.' },
+      { title: 'Preserve the dates and records', description: 'Keep the full letter, the date and way you received it, the response or filing date stated in it, and the material already submitted. Store this separately from the booking form.' },
+      { title: 'Get help with the right procedure', description: 'Ask an authorized professional which options exist and which deadlines apply. Ask them how any request to the decision-maker interacts with an appeal or court deadline.' },
+    ]} />
   </section>
+  <section class="editorial-section" aria-labelledby="options-title">
+    <h2 id="options-title">Options to ask about</h2>
+    <p>In Canadian immigration matters, IRCC distinguishes an eligible appeal to the Immigration Appeal Division from judicial review in Federal Court. Your decision, the forum and the rules in effect matter. An authorized professional can identify the available procedure and confirm any deadline.</p>
+    <ComparisonTable caption="How the possible next steps differ" headings={['Option', 'Question to raise']} rows={[
+      { title: 'Reapplication', description: 'Would a fresh application address the reasons for refusal? Ask what evidence or facts have changed and whether a new filing is allowed.' },
+      { title: 'Reconsideration', description: 'Can the original decision-making authority revisit this decision? Confirm how any request affects separate filing or response deadlines.' },
+      { title: 'Appeal', description: 'Does this type of decision carry a right of appeal, and which tribunal hears it? Confirm who can file and what review the tribunal can undertake.', source: 'ca-fairness' },
+      { title: 'Judicial review', description: 'Can a court review the decision or the way it was made? For Canadian Federal Court matters, ask appropriately qualified counsel about leave, available remedies and filing deadlines.', source: 'ca-fairness' },
+    ]} />
+    <p class="comparison-note">For a decision from another country, follow the authority named in the notice. UK Home Office guidance, for example, directs applicants to the decision letter to see whether they can ask for an administrative review.</p>
+  </section>
+  <section class="editorial-section reading-column" aria-labelledby="records-title">
+    <h2 id="records-title">Reasons, case notes and records</h2>
+    <p>Start with the reasons already given. For Canadian cases, IRCC provides information about requesting records through access-to-information and privacy processes. Check who may make the request and what consent is needed. If a deadline is approaching, seek authorized advice promptly while keeping any records request on its own timeline.</p>
+    <a class="text-link" href={sources['ca-records'].url}>{sources['ca-records'].label}</a>
+  </section>
+  <PublishedScope />
+  <FaqList items={[
+    { question: 'Do I need to choose a procedure before I seek help?', answer: 'Bring the decision, key dates and your questions to an authorized professional first. The available procedure depends on what was decided and by whom.' },
+    { question: 'Can Great Lakes write my response or appear for me?', answer: 'Great Lakes can discuss general information, administrative file organization and what to ask in a referral. For drafting, filing or appearing on your behalf, retain an appropriately authorized professional.' },
+    { question: 'Can I upload my refusal letter when booking?', answer: 'Keep refusal letters, passports and identifying records out of Setmore. For the call, you can describe the type of letter and the key dates.' },
+  ]} />
+  <SourceList ids={['ca-fairness', 'ca-records', 'ca-records2', 'ca-verify', 'uk-administrative-review']} reviewed={contentReviewDate} />
+  <ConsultationCallout title="For a general referral discussion" description="Have the type of decision and its dates at hand. If your deadline is close, contact an authorized professional directly." showBooking={false} />
 </ContentLayout>

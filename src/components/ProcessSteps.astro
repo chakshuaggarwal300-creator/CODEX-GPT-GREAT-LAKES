@@ -1,0 +1,14 @@
+---
+interface Props {
+  steps: readonly { title: string; description: string }[];
+}
+const { steps } = Astro.props;
+---
+<ol class="process-steps">
+  {steps.map(({ title, description }) => (
+    <li>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </li>
+  ))}
+</ol>

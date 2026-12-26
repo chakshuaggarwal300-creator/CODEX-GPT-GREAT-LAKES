@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: readonly { question: string; answer: string }[];
+}
+const { items } = Astro.props;
+---
+<section id="faq" class="editorial-section" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <div class="faq-list">
+    {items.map(({ question, answer }) => (
+      <details>
+        <summary>{question}<span class="menu-chevron" aria-hidden="true"></span></summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
