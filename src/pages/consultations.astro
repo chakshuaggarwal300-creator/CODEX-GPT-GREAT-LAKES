@@ -21,13 +21,14 @@ import { booking, site } from '../data/site';
   <section class="editorial-section" aria-labelledby="booking-title">
     <h2 id="booking-title">From booking to the call</h2>
     <ProcessSteps steps={[
-      { title: 'Reserve a time', description: `Use Setmore to choose a service and enter your name, email and phone number with country code. Book at least ${booking.minimumNoticeHours} hours ahead, up to ${booking.advanceWindow} in advance.` },
+      { title: 'Reserve a time', description: `Choose a service and check the time zone in Setmore. Enter your name, email and phone number with country code. Book at least ${booking.minimumNoticeHours} hours ahead, up to ${booking.advanceWindow} in advance.` },
       { title: 'Prepare privately', description: 'Have your goal and timeline ready. For a document review, keep the official or supplied checklist and your inventory at hand. Keep identity documents and case records out of the booking form.' },
       { title: 'Take the call', description: 'We call the number you provided. Start with your main question and any relevant dates. At the end, review which questions you want to take to the authority or an authorized professional.' },
     ]} />
   </section>
   <PublishedScope />
   <FaqList items={[
+    { question: 'Which time zone should I use?', answer: 'Choose Toronto in Setmore’s time-zone picker if you want to compare times against our office hours. Check the date, time and time zone in your confirmation email.' },
     { question: 'How do I cancel or change my appointment?', answer: `Use the link in your Setmore confirmation email at least ${booking.changeCutoffHours} hours before the scheduled time.` },
     { question: 'Can you review my application during a paid call?', answer: 'The paid appointment is administrative. We can compare a document inventory against a checklist you provide and discuss how you have organized it. Ask an authorized professional for an application assessment or filing.' },
     { question: 'What happens if I have an urgent deadline?', answer: 'Contact someone authorized to handle your matter promptly. A booking with Great Lakes does not initiate proceedings or preserve a deadline.' },
