@@ -1,15 +1,18 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { indexable } from '../data/release.mjs';
 import { site } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description: string;
+  notFound?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, notFound = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = notFound ? null : new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -17,11 +20,26 @@ const pageTitle = title ? `${title} | ${site.name}` : site.name;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={indexable && !notFound ? 'index, follow' : 'noindex, nofollow'} />
     <meta name="theme-color" content="#0A3161" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content="en_CA" />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={new URL('/social-preview.jpg', canonical).href} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Great Lakes Immigration Services, with a view of Toronto across Lake Ontario." />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <title>{pageTitle}</title>
   </head>
   <body>

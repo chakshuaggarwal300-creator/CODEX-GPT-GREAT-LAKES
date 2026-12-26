@@ -5,10 +5,11 @@ interface Props {
   title: string;
   description: string;
   parent?: { href: string; label: string };
+  notFound?: boolean;
 }
-const { title, description, parent } = Astro.props;
+const { title, description, parent, notFound } = Astro.props;
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} notFound={notFound}>
   <header class="page-intro">
     <div class="shell">
       <nav class="breadcrumb" aria-label="Breadcrumb">
