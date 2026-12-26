@@ -1,0 +1,23 @@
+---
+import { navigation } from '../data/site';
+import Wordmark from './Wordmark.astro';
+
+const { pathname } = Astro.url;
+const current = (href: string) => pathname === href ? 'page' : undefined;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <Wordmark />
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <a class="button header-book" href="/consultations/" aria-current={current('/consultations/')}>Book a consultation</a>
+    <details class="mobile-menu">
+      <summary>Menu <span class="menu-chevron" aria-hidden="true"></span></summary>
+      <nav aria-label="Primary navigation">
+        {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+        <a class="button" href="/consultations/" aria-current={current('/consultations/')}>Book a consultation</a>
+      </nav>
+    </details>
+  </div>
+</header>

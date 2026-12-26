@@ -11,7 +11,7 @@
 | Destinations and mobility | Canada, United States, United Kingdom, United Arab Emirates including Dubai, Germany, Australia, and New Zealand. Cover inbound and outbound mobility where there is a verified service. |
 | Booking | https://greatlakesimmigrationservices.setmore.com/ |
 | Appointments | Free Consultation, 15 minutes by phone, general information and referral discussion. Consultation with File & Document Review, 60 minutes by phone, CAD $100, administrative file and document review. |
-| Booking rules | Name, email and phone with country code. At least 24 hours' notice. Cancel or reschedule online at least 12 hours ahead. 30-day booking window. Online payment provider was unconnected at last verification. |
+| Booking rules | Name, email and phone with country code. At least 24 hours' notice. Cancel or reschedule online at least 12 hours ahead. One-month advance booking window. Online payments were disabled in Setmore on December 26, 2026. |
 | Brand direction | Existing GL arrow-and-waves logo when supplied to the project. Navy #0A3161 as primary colour. |
 
 The owner attributes 20 years of combined immigration experience to Ankur Gupta and Chakshu Aggarwal. This is a combined team figure. Use that attribution in the preview and keep substantiation for public use. Team experience, operating history, professional licences and court authority are separate facts. The owner named Chakshu Aggarwal as the intended service provider. His licence, jurisdictions, authorized activities and any counsel arrangement remain unverified.

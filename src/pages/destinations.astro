@@ -1,0 +1,22 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { destinations } from '../data/destinations';
+---
+<ContentLayout title="Destinations" description="Use the official sources for your destination to begin researching a visit, study, work or a longer-term move.">
+  <div class="detail-grid">
+    {destinations.map(({ id, name, note, authority, url }) => (
+      <section class="detail-card" id={id}>
+        <h2>{name}</h2>
+        {note && <p>{note}</p>}
+        <a class="text-link" href={url}>{authority}</a>
+      </section>
+    ))}
+  </div>
+  <div class="callout">
+    <div>
+      <h2>Have a destination in mind?</h2>
+      <p>Bring your goal and timeline to a free introductory call. We can discuss general information and whether an authorized referral is appropriate.</p>
+    </div>
+    <a class="button" href="/consultations/">View consultations</a>
+  </div>
+</ContentLayout>

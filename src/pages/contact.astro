@@ -1,0 +1,25 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { site } from '../data/site';
+---
+<ContentLayout title="Contact" description="Reach Great Lakes Immigration Services by phone in Ontario, Canada, and Punjab, India.">
+  <section aria-labelledby="call-title">
+    <h2 id="call-title">Call Great Lakes</h2>
+    <p>{site.hours} (Toronto time)</p>
+    <div class="detail-grid contact-grid">
+      {site.phones.map(({ region, label, href }, index) => (
+        <section class="detail-card">
+          <h3>{site.regions[index]}</h3>
+          <a class="text-link phone" href={href} aria-label={`Call our ${region} number at ${label}`}>{label}</a>
+        </section>
+      ))}
+    </div>
+  </section>
+  <div class="callout">
+    <div>
+      <h2>Prefer a scheduled call?</h2>
+      <p>See the two phone appointments and choose a time through Setmore.</p>
+    </div>
+    <a class="button" href="/consultations/">View consultations</a>
+  </div>
+</ContentLayout>

@@ -1,0 +1,33 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import BookingCards from '../components/BookingCards.astro';
+import { booking, site } from '../data/site';
+---
+<ContentLayout title="Book a consultation" description="Choose a short introductory call or a longer appointment to review how your documents are organized.">
+  <section aria-labelledby="appointments-title">
+    <h2 id="appointments-title">Phone appointments</h2>
+    <BookingCards showPreparation />
+    <div class="actions booking-actions">
+      <a class="button" href={site.bookingUrl}>Book on Setmore</a>
+      <p>{site.hours}</p>
+    </div>
+  </section>
+  <section class="reading-column" aria-labelledby="booking-title">
+    <h2 id="booking-title">How booking works</h2>
+    <ol class="checklist">
+      <li>Choose an appointment and enter your name, email and phone number with its country code.</li>
+      <li>Book at least {booking.minimumNoticeHours} hours ahead. Setmore shows appointments up to {booking.advanceWindow} in advance.</li>
+      <li>We’ll call you at the number you provide. Use your confirmation email to cancel or reschedule at least {booking.changeCutoffHours} hours before the appointment.</li>
+    </ol>
+    <p>Keep passports and case documents out of the booking form. For a document review, have your inventory and checklist ready during the call.</p>
+  </section>
+  <div class="callout">
+    <div>
+      <h2>Questions before you book?</h2>
+      <p>Call either number during our Eastern Time hours.</p>
+    </div>
+    <div class="callout-phones">
+      {site.phones.map(({ region, label, href }) => <a class="text-link phone" href={href}>{region} · {label}</a>)}
+    </div>
+  </div>
+</ContentLayout>

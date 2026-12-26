@@ -1,0 +1,14 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { site } from '../data/site';
+---
+<ContentLayout title="About Great Lakes" description="Great Lakes Immigration Services operates in Ontario, Canada, and Punjab, India.">
+  <section class="reading-column">
+    <h2>Our team</h2>
+    <p>Great Lakes reports {site.experience.years} years of combined immigration experience between {site.experience.team}.</p>
+    <h2>What you can book</h2>
+    <p>Begin with an introductory phone call to discuss general information and referrals. For a longer conversation, book administrative document review to organize your file and compare your inventory with a checklist you bring.</p>
+    <p>If you need case-specific immigration advice or representation, ask about referrals to an appropriately authorized professional.</p>
+    <a class="button" href="/consultations/">View consultations</a>
+  </section>
+</ContentLayout>

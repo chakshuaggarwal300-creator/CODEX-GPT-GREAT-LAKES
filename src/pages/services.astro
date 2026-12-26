@@ -1,0 +1,30 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { services } from '../data/services';
+---
+<ContentLayout title="Services" description="Find a starting point for your immigration questions by choosing what you want to do.">
+  <nav class="jump-links" aria-label="Browse by goal">
+    {services.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    <a href="#employers">For employers</a>
+  </nav>
+  <div class="detail-grid">
+    {services.map(({ id, title, summary, discussion }) => (
+      <section id={id} class="detail-card">
+        <h2>{title}</h2>
+        <p><strong>{summary}</strong></p>
+        <p>{discussion}</p>
+      </section>
+    ))}
+    <section id="employers" class="detail-card">
+      <h2>For employers</h2>
+      <p>Prepare your hiring location, role, anticipated start date and questions about moving staff. Use the introductory call to discuss information sources and whether your situation needs a referral.</p>
+    </section>
+  </div>
+  <div class="callout">
+    <div>
+      <h2>Talk through your next step</h2>
+      <p>Choose an introductory call for general information and referral discussion, or a longer call for administrative document review.</p>
+    </div>
+    <a class="button" href="/consultations/">View consultations</a>
+  </div>
+</ContentLayout>

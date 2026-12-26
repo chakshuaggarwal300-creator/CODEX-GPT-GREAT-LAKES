@@ -1,0 +1,51 @@
+export const services = [
+  {
+    id: 'visit',
+    label: 'Visit',
+    title: 'Visiting and temporary stays',
+    summary: 'Short stays, family visits and questions about staying longer.',
+    discussion: 'Bring your destination, travel dates and reason for visiting. We can discuss where to find official visitor information and which questions to take to an authorized professional.',
+  },
+  {
+    id: 'study',
+    label: 'Study',
+    title: 'Study and training',
+    summary: 'Study abroad, training opportunities and post-study planning.',
+    discussion: 'Have your prospective school or training provider and start date ready. We can help you organize questions about enrolment, funding and immigration requirements for the right source.',
+  },
+  {
+    id: 'work',
+    label: 'Work & hire',
+    title: 'Work and employer support',
+    summary: 'Working abroad, hiring across borders and moving with a partner.',
+    discussion: 'Share the destination, role, timing and whether you are asking as a worker or employer. We can discuss general information sources and referral needs for employer-specific questions.',
+  },
+  {
+    id: 'settle',
+    label: 'Settle permanently',
+    title: 'Skilled and permanent migration',
+    summary: 'Long-term relocation and skilled migration questions.',
+    discussion: 'Have an outline of your work, education and relocation goals. We can discuss which official resources to read and whether an authorized professional should assess your circumstances.',
+  },
+  {
+    id: 'family',
+    label: 'Join family',
+    title: 'Family and settlement',
+    summary: 'Reuniting with a partner, children, parents or grandparents.',
+    discussion: 'Start with who is moving, where they live now and your preferred timeline. We can help organize the questions each family member may need to ask.',
+  },
+  {
+    id: 'business',
+    label: 'Move a business',
+    title: 'Business and investing',
+    summary: 'Founder relocation and plans to expand across borders.',
+    discussion: 'Bring your target market and your planned activity. We can discuss general information and when to seek qualified immigration, legal, tax or investment support.',
+  },
+  {
+    id: 'citizenship',
+    label: 'Plan for citizenship',
+    title: 'Passport and citizenship planning',
+    summary: 'Citizenship research, passport applications and travel documents.',
+    discussion: 'Identify the country and document you are asking about. We can discuss official information and help you organize records against a checklist you supply.',
+  },
+];
