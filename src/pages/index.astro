@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingCards from '../components/BookingCards.astro';
+import BookingLink from '../components/BookingLink.astro';
+import wayfinding from '../assets/wayfinding.webp';
+import phoneCall from '../assets/phone-call.webp';
 import waterfront from '../assets/toronto-waterfront.webp';
 import { destinations } from '../data/destinations';
 import { services } from '../data/services';
@@ -11,12 +14,16 @@ import { site } from '../data/site';
   <section class="shell hero" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow">{site.regions.join(' · ')}</p>
-      <h1 id="home-title">A clearer path<br /><em>across borders.</em></h1>
-      <p class="hero-description">Start with general immigration information, a conversation about referrals, or help organizing the documents for your next move.</p>
+      <h1 id="home-title">A clearer path<br />{' '}<em>across borders.</em></h1>
+      <p class="hero-description">Find general immigration information for your next move, talk through referral options, or get help organizing your documents.</p>
       <div class="actions">
-        <a class="button" href="/consultations/">Book a consultation</a>
-        <a class="button button-outline" href="#goals">Explore services</a>
+        <BookingLink />
+        <a class="button button-outline" href="#consultations">See consultation options</a>
       </div>
+      <nav class="hero-browse" aria-label="Browse immigration information">
+        <a class="text-link" href="#goals">Browse by goal</a>
+        <a class="text-link" href="#destinations">Browse by destination</a>
+      </nav>
     </div>
     <div class="hero-image">
       <Image
@@ -66,9 +73,9 @@ import { site } from '../data/site';
     </div>
   </section>
 
-  <section class="destination-panel" aria-labelledby="destination-title">
+  <section id="destinations" class="destination-panel" aria-labelledby="destination-title">
     <div class="shell destination-inner">
-      <div>
+      <div class="destination-copy">
         <p class="eyebrow">Destinations</p>
         <h2 id="destination-title">Where are you headed?</h2>
         <p>Explore the official immigration resources for your destination before you book.</p>
@@ -79,22 +86,51 @@ import { site } from '../data/site';
           <li><a href={`/destinations/#${id}`}>{name}{note && <small>{note}</small>}</a></li>
         ))}
       </ul>
+      <Image
+        class="wayfinding-image"
+        src={wayfinding}
+        alt=""
+        widths={[480, 720, 960]}
+        sizes="(max-width: 740px) 100vw, 48vw"
+        format="webp"
+      />
     </div>
   </section>
 
-  <section class="shell section-space" aria-labelledby="appointments-title">
+  <section id="consultations" class="shell section-space" aria-labelledby="appointments-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">Phone appointments</p>
-        <h2 id="appointments-title">Choose how to start</h2>
+        <h2 id="appointments-title">Choose a phone consultation</h2>
       </div>
       <a class="text-link" href="/consultations/">Booking details</a>
     </div>
     <BookingCards />
     <div class="actions booking-actions">
-      <a class="button" href={site.bookingUrl}>Book on Setmore</a>
-      <p>{site.hours}</p>
+      <BookingLink />
     </div>
+  </section>
+
+  <section class="shell contact-panel" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <h2 id="contact-title">Questions before you book?</h2>
+      <p>{site.hours} (Toronto time).</p>
+      <dl class="contact-numbers">
+        {site.phones.map(({ region, href, label }) => (
+          <div>
+            <dt>{region}</dt>
+            <dd><a class="text-link phone" href={href}>{label}</a></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <Image
+      class="contact-image"
+      src={phoneCall}
+      alt=""
+      widths={[360, 540, 720]}
+      sizes="(max-width: 740px) 100vw, 36vw"
+      format="webp"
+    />
   </section>
 
   <section class="experience-band" aria-labelledby="team-title">

@@ -1,6 +1,7 @@
 ---
 import ContentLayout from '../layouts/ContentLayout.astro';
 import BookingCards from '../components/BookingCards.astro';
+import BookingLink from '../components/BookingLink.astro';
 import { booking, site } from '../data/site';
 ---
 <ContentLayout title="Book a consultation" description="Choose a short introductory call or a longer appointment to review how your documents are organized.">
@@ -8,7 +9,7 @@ import { booking, site } from '../data/site';
     <h2 id="appointments-title">Phone appointments</h2>
     <BookingCards showPreparation />
     <div class="actions booking-actions">
-      <a class="button" href={site.bookingUrl}>Book on Setmore</a>
+      <BookingLink />
       <p>{site.hours}</p>
     </div>
   </section>
