@@ -1,0 +1,19 @@
+---
+import BookingLink from './BookingLink.astro';
+interface Props {
+  title?: string;
+  description: string;
+  showBooking?: boolean;
+}
+const { title = 'Talk through your next step', description, showBooking = true } = Astro.props;
+---
+<aside class="callout consultation-callout">
+  <div>
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </div>
+  <div class="actions">
+    {showBooking && <BookingLink />}
+    <a class={showBooking ? 'text-link' : 'button'} href="/consultations/">View consultation options</a>
+  </div>
+</aside>

@@ -1,0 +1,23 @@
+---
+import { navigation, site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <Wordmark />
+        <p>{site.regions.join(' · ')}</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+        <a href="/consultations/">Consultations</a>
+      </nav>
+      <div class="footer-contact">
+        <p>{site.hours}</p>
+        {site.phones.map(({ region, href, label }) => <a class="phone" href={href}>{region} · {label}</a>)}
+      </div>
+    </div>
+    <div class="footer-end">© {new Date().getFullYear()} {site.name}</div>
+  </div>
+</footer>

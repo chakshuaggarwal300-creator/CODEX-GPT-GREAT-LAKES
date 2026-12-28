@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<a class:list={['button', className]} href={site.bookingUrl}>Book on Setmore</a>

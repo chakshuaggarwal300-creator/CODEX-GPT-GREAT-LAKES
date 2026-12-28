@@ -1,0 +1,31 @@
+---
+import ConsultationCallout from '../components/ConsultationCallout.astro';
+import FaqList from '../components/FaqList.astro';
+import PublishedScope from '../components/PublishedScope.astro';
+import SourceList from '../components/SourceList.astro';
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { site } from '../data/site';
+import { contentReviewDate, sources } from '../data/sources';
+---
+<ContentLayout title="About Great Lakes" description="Great Lakes Immigration Services operates in Ontario, Canada, and Punjab, India, with phone appointments for general information and administrative document review.">
+  <div class="dual-panels">
+    <section class="scope-panel team-panel" aria-labelledby="team-title">
+      <h2 id="team-title">Our team</h2>
+      <p>Great Lakes reports {site.experience.years} years of combined immigration experience between {site.experience.team}.</p>
+      <p>Appointments take place by phone. We discuss questions about visits, study, work, family moves and other cross-border plans.</p>
+      <a class="text-link" href="/contact/">See phone numbers and hours</a>
+    </section>
+    <PublishedScope />
+  </div>
+  <section class="editorial-section reading-column" aria-labelledby="authorization-title">
+    <h2 id="authorization-title">Checking a professional’s authorization</h2>
+    <p>Before retaining someone for advice or representation, confirm their full name, the regulator and the specific work their authorization covers. For Canadian immigration and citizenship matters, IRCC explains how to check the relevant regulator’s public registry.</p>
+    <a class="text-link" href={sources['ca-verify'].url}>{sources['ca-verify'].label}</a>
+  </section>
+  <FaqList items={[
+    { question: 'Who should I speak to for individual immigration advice?', answer: 'Ask for a professional authorized in the country and for the work you need. A Great Lakes introductory call can help you prepare for a referral discussion.' },
+    { question: 'What should I expect from administrative review?', answer: 'Bring a checklist you already have. We can go through the way your records are organized and compare your inventory with that checklist.' },
+  ]} />
+  <SourceList ids={['ca-rep', 'ca-verify']} reviewed={contentReviewDate} />
+  <ConsultationCallout description="Choose a call based on the questions you want to discuss and the material you already have." />
+</ContentLayout>

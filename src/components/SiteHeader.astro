@@ -1,0 +1,26 @@
+---
+import { navigation } from '../data/site';
+import BookingLink from './BookingLink.astro';
+import Wordmark from './Wordmark.astro';
+
+const { pathname } = Astro.url;
+const current = (href: string) => pathname === href ? 'page' : pathname.startsWith(href) ? 'location' : undefined;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <Wordmark />
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+    </nav>
+    <BookingLink class="header-book" />
+    <details class="mobile-menu">
+      <summary>Menu <span class="menu-chevron" aria-hidden="true"></span></summary>
+      <nav aria-label="Primary navigation">
+        {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+        <a href="/consultations/" aria-current={current('/consultations/')}>Consultations</a>
+        <BookingLink />
+      </nav>
+    </details>
+  </div>
+</header>
+<script is:inline type="module" src="/scripts/mobile-menu.js"></script>

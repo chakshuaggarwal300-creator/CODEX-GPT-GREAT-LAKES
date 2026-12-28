@@ -1,0 +1,49 @@
+---
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ConsultationCallout from '../components/ConsultationCallout.astro';
+import FaqList from '../components/FaqList.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import SourceList from '../components/SourceList.astro';
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { contentReviewDate } from '../data/sources';
+---
+<ContentLayout title="Resources" description="Practical checklists for researching official requirements, organizing your document inventory and checking a representative’s authorization.">
+  <p slot="intro-meta" class="eyebrow guide-label">Educational guides</p>
+  <nav class="jump-links" aria-label="Resource topics">
+    <a href="#research">Research a pathway</a>
+    <a href="#inventory">Build a document inventory</a>
+    <a href="#representative">Check a representative</a>
+    <a href="#official-sources">Official sources</a>
+  </nav>
+  <section id="research" class="editorial-section" aria-labelledby="research-title">
+    <h2 id="research-title">Research a pathway on official sites</h2>
+    <p>Start with your activity, destination and timeframe. A course provider, employer or school may explain its own requirements. Use the immigration authority to confirm the visa, permit or residence instructions.</p>
+    <ProcessSteps steps={[
+      { title: 'Identify the exact route', description: 'Record its name, subclass or stream. Check that the official instructions are for your travel purpose and situation.' },
+      { title: 'Read the requirements and steps', description: 'Find the eligibility page, evidence checklist and instructions about timing. Mark what the applicant, sponsor or employer has to do.' },
+      { title: 'Save the source and date', description: 'Keep the official page link and the day you checked it alongside the checklist. Revisit it before acting, especially if new intake dates or programme changes are announced.' },
+    ]} />
+    <a class="text-link" href="/destinations/">Browse guides and official sources by destination</a>
+  </section>
+  <section id="inventory" class="editorial-section" aria-labelledby="inventory-title">
+    <h2 id="inventory-title">Build a private document inventory</h2>
+    <p>Use the exact checklist for your route. Make a private index of the documents you have and what is still missing. For an administrative review call, you can discuss the inventory and the checklist while keeping original records and scans in your own files.</p>
+    <ComparisonTable caption="Fields you can include in your index" headings={['Field', 'Example entry']} rows={[
+      { title: 'Checklist item', description: 'Confirmation of enrolment requested by the route I’m researching.' },
+      { title: 'Status and issuing authority', description: 'Requested from the school. Date still to confirm.' },
+      { title: 'Question or follow-up', description: 'Check whether a separate certified translation is required for my supporting record.' },
+    ]} />
+    <a class="text-link" href="/consultations/">See how administrative review works</a>
+  </section>
+  <section id="representative" class="editorial-section reading-column" aria-labelledby="representative-title">
+    <h2 id="representative-title">Check a representative before you retain them</h2>
+    <p>For Canadian immigration and citizenship matters, IRCC describes who may charge for advice or representation and shows where to check authorization. Find the professional in the relevant regulator’s public directory and ask them to confirm the work they will carry out, the fee and who will handle your file.</p>
+    <p>For another country, use that jurisdiction’s government guidance on immigration advisers or lawyers. If the work involves a tribunal or court, confirm that the person is authorized for that forum.</p>
+  </section>
+  <FaqList items={[
+    { question: 'What if official guidance and another website disagree?', answer: 'Start with the current instructions from the responsible authority. Note the specific difference and ask the authority or an authorized professional how it applies to your circumstances.' },
+    { question: 'Where should I start if I received a refusal or a fairness letter?', answer: 'Keep the full letter and its dates. If a response or filing deadline is close, promptly contact an appropriately authorized professional.' },
+  ]} />
+  <SourceList ids={['ca-rep', 'ca-verify', 'ca-visit', 'ca-fairness']} reviewed={contentReviewDate} />
+  <ConsultationCallout description="Use the introductory call to discuss general information and referrals. Use the administrative review appointment if you already have a checklist and inventory." />
+</ContentLayout>

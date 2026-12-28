@@ -1,0 +1,32 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  parent?: { href: string; label: string };
+  notFound?: boolean;
+}
+const { title, description, parent, notFound } = Astro.props;
+---
+<BaseLayout title={title} description={description} notFound={notFound}>
+  <header class="page-intro">
+    <div class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        {parent && <>
+          <a href={parent.href}>{parent.label}</a>
+          <span aria-hidden="true">/</span>
+        </>}
+        <span aria-current="page">{title}</span>
+      </nav>
+      <slot name="intro-meta" />
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </div>
+  </header>
+  <div class="shell content-flow">
+    <slot />
+  </div>
+</BaseLayout>

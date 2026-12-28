@@ -1,0 +1,40 @@
+---
+import ConsultationCallout from '../components/ConsultationCallout.astro';
+import GuideDirectory from '../components/GuideDirectory.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import PublishedScope from '../components/PublishedScope.astro';
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { services } from '../data/services';
+
+const entries = services.map(({ id, title, summary }) => ({
+  id, title, description: summary, href: `/services/${id}/`,
+}));
+---
+<ContentLayout title="Services" description="Start with what you want to do. Each guide explains what to research, what to prepare and when to speak with an authorized professional.">
+  <section class="editorial-section" aria-labelledby="service-goals">
+    <h2 id="service-goals">Find your starting point</h2>
+    <GuideDirectory items={entries} />
+  </section>
+  <div class="dual-panels">
+    <section id="employers" class="scope-panel" aria-labelledby="employer-title">
+      <h2 id="employer-title">For employers</h2>
+      <p>Prepare the work location, duties and intended start date. Identify which steps belong to your organization and which belong to the worker before seeking case-specific advice.</p>
+      <a class="text-link" href="/services/work/">Read the work and hiring guide</a>
+    </section>
+    <section class="scope-panel deadline" aria-labelledby="urgency-title">
+      <h2 id="urgency-title">Refusal or response deadline?</h2>
+      <p>Keep the decision or request and the date you received it. If the deadline is close, contact an appropriately authorized professional promptly.</p>
+      <a class="text-link" href="/refusals-and-appeals/">Refusals &amp; Appeals</a>
+    </section>
+  </div>
+  <section class="editorial-section" aria-labelledby="service-process">
+    <h2 id="service-process">From research to a call</h2>
+    <ProcessSteps steps={[
+      { title: 'Pick a goal and destination', description: 'Start from the official requirements for what you want to do and where you want to do it.' },
+      { title: 'Note the decisions you need to make', description: 'Prepare a short timeline and bring questions about your next step, documentation or the kind of advice you may need.' },
+      { title: 'Choose the right conversation', description: 'Discuss public information and referrals on an introductory call, or compare your inventory against a checklist you supply.' },
+    ]} />
+  </section>
+  <PublishedScope />
+  <ConsultationCallout description="Choose an introductory call or administrative document review. You can also browse the guides by destination." />
+</ContentLayout>

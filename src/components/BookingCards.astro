@@ -1,0 +1,17 @@
+---
+import { booking } from '../data/site';
+const { showPreparation = false } = Astro.props;
+---
+<div class="booking-grid">
+  {booking.appointments.map((appointment) => (
+    <article class="booking-card">
+      <div class="booking-type">
+        <span>{appointment.duration} · {appointment.format}</span>
+        <strong>{appointment.price}</strong>
+      </div>
+      <h3>{appointment.name}</h3>
+      <p>{appointment.description}</p>
+      {showPreparation && <p class="booking-preparation">{appointment.preparation}</p>}
+    </article>
+  ))}
+</div>
