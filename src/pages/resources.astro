@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import ConsultationCallout from '../components/ConsultationCallout.astro';
 import FaqList from '../components/FaqList.astro';
@@ -23,7 +24,7 @@ import { contentReviewDate } from '../data/sources';
       { title: 'Read the requirements and steps', description: 'Find the eligibility page, evidence checklist and instructions about timing. Mark what the applicant, sponsor or employer has to do.' },
       { title: 'Save the source and date', description: 'Keep the official page link and the day you checked it alongside the checklist. Revisit it before acting, especially if new intake dates or programme changes are announced.' },
     ]} />
-    <a class="text-link" href="/destinations/">Browse guides and official sources by destination</a>
+    <a class="text-link" href={sitePath('/destinations/')}>Browse guides and official sources by destination</a>
   </section>
   <section id="inventory" class="editorial-section" aria-labelledby="inventory-title">
     <h2 id="inventory-title">Build a private document inventory</h2>
@@ -33,7 +34,7 @@ import { contentReviewDate } from '../data/sources';
       { title: 'Status and issuing authority', description: 'Requested from the school. Date still to confirm.' },
       { title: 'Question or follow-up', description: 'Check whether a separate certified translation is required for my supporting record.' },
     ]} />
-    <a class="text-link" href="/consultations/">See how administrative review works</a>
+    <a class="text-link" href={sitePath('/consultations/')}>See how administrative review works</a>
   </section>
   <section id="representative" class="editorial-section reading-column" aria-labelledby="representative-title">
     <h2 id="representative-title">Check a representative before you retain them</h2>

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import ConsultationCallout from '../components/ConsultationCallout.astro';
 import GuideDirectory from '../components/GuideDirectory.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -19,12 +20,12 @@ const entries = services.map(({ id, title, summary }) => ({
     <section id="employers" class="scope-panel" aria-labelledby="employer-title">
       <h2 id="employer-title">For employers</h2>
       <p>Prepare the work location, duties and intended start date. Identify which steps belong to your organization and which belong to the worker before seeking case-specific advice.</p>
-      <a class="text-link" href="/services/work/">Read the work and hiring guide</a>
+      <a class="text-link" href={sitePath('/services/work/')}>Read the work and hiring guide</a>
     </section>
     <section class="scope-panel deadline" aria-labelledby="urgency-title">
       <h2 id="urgency-title">Refusal or response deadline?</h2>
       <p>Keep the decision or request and the date you received it. If the deadline is close, contact an appropriately authorized professional promptly.</p>
-      <a class="text-link" href="/refusals-and-appeals/">Refusals &amp; Appeals</a>
+      <a class="text-link" href={sitePath('/refusals-and-appeals/')}>Refusals &amp; Appeals</a>
     </section>
   </div>
   <section class="editorial-section" aria-labelledby="service-process">

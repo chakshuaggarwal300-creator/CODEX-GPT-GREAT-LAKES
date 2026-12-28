@@ -1,10 +1,11 @@
 ---
+import { sitePath } from '../data/site-path';
 import ContentLayout from '../layouts/ContentLayout.astro';
 ---
 <ContentLayout title="Page not found" description="This address may have changed. Return to the homepage or use the directory to find the page you need." notFound>
   <div class="actions">
-    <a class="button" href="/">Go to homepage</a>
-    <a class="button button-outline" href="/services/">Browse services</a>
-    <a class="text-link" href="/contact/">Contact Great Lakes</a>
+    <a class="button" href={sitePath('/')}>Go to homepage</a>
+    <a class="button button-outline" href={sitePath('/services/')}>Browse services</a>
+    <a class="text-link" href={sitePath('/contact/')}>Contact Great Lakes</a>
   </div>
 </ContentLayout>

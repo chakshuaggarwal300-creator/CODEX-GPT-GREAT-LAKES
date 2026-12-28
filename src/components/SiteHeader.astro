@@ -1,26 +1,30 @@
 ---
+import { sitePath } from '../data/site-path';
 import { navigation } from '../data/site';
 import BookingLink from './BookingLink.astro';
 import Wordmark from './Wordmark.astro';
 
 const { pathname } = Astro.url;
-const current = (href: string) => pathname === href ? 'page' : pathname.startsWith(href) ? 'location' : undefined;
+const current = (href: string) => {
+  const path = sitePath(href);
+  return pathname === path ? 'page' : pathname.startsWith(path) ? 'location' : undefined;
+};
 ---
 <header class="site-header">
   <div class="shell header-inner">
     <Wordmark />
     <nav class="desktop-nav" aria-label="Primary navigation">
-      {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      {navigation.map(({ href, label }) => <a href={sitePath(href)} aria-current={current(href)}>{label}</a>)}
     </nav>
     <BookingLink class="header-book" />
     <details class="mobile-menu">
       <summary>Menu <span class="menu-chevron" aria-hidden="true"></span></summary>
       <nav aria-label="Primary navigation">
-        {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
-        <a href="/consultations/" aria-current={current('/consultations/')}>Consultations</a>
+        {navigation.map(({ href, label }) => <a href={sitePath(href)} aria-current={current(href)}>{label}</a>)}
+        <a href={sitePath('/consultations/')} aria-current={current('/consultations/')}>Consultations</a>
         <BookingLink />
       </nav>
     </details>
   </div>
 </header>
-<script is:inline type="module" src="/scripts/mobile-menu.js"></script>
+<script is:inline type="module" src={sitePath('/scripts/mobile-menu.js')}></script>

@@ -1,7 +1,8 @@
 ---
+import { sitePath } from '../data/site-path';
 import { site } from '../data/site';
 ---
-<a class="wordmark" href="/" aria-label={`${site.name} home`}>
+<a class="wordmark" href={sitePath('/')} aria-label={`${site.name} home`}>
   <span>Great Lakes</span>{' '}
   <small>Immigration Services</small>
 </a>

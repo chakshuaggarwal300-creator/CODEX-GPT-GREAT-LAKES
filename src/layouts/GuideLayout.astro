@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import ConsultationCallout from '../components/ConsultationCallout.astro';
 import FaqList from '../components/FaqList.astro';
 import PublishedScope from '../components/PublishedScope.astro';
@@ -61,10 +62,10 @@ const relatedDestinations = destinations.filter(({ id }) => guide.relatedDestina
       <h2 id="related-title">Related guides</h2>
       <ul>
         {relatedServices.map(({ id, title: serviceTitle }) => (
-          <li><a class="text-link" href={`/services/${id}/`}>{serviceTitle}</a></li>
+          <li><a class="text-link" href={sitePath(`/services/${id}/`)}>{serviceTitle}</a></li>
         ))}
         {relatedDestinations.map(({ id, name }) => (
-          <li><a class="text-link" href={`/destinations/${id}/`}>{name}</a></li>
+          <li><a class="text-link" href={sitePath(`/destinations/${id}/`)}>{name}</a></li>
         ))}
       </ul>
     </nav>

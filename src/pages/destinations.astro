@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import { Image } from 'astro:assets';
 import wayfinding from '../assets/wayfinding.webp';
 import ConsultationCallout from '../components/ConsultationCallout.astro';
@@ -20,7 +21,7 @@ const entries = destinations.map(({ id, name, summary }) => ({
     <div class="feature-copy">
       <h2 id="compare-title">Comparing two destinations?</h2>
       <p>Use the same questions for each country. What do you plan to do there? Who is travelling with you? Does the route start with admission, a sponsor or an invitation? Check each answer against the destination’s own rules.</p>
-      <a class="text-link" href="/resources/#research">Use the official research checklist</a>
+      <a class="text-link" href={sitePath('/resources/#research')}>Use the official research checklist</a>
     </div>
     <Image src={wayfinding} alt="" widths={[480, 720, 960]} sizes="(max-width: 740px) 100vw, 48vw" format="webp" />
   </section>

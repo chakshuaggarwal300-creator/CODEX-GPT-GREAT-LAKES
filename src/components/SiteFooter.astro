@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import { navigation, site } from '../data/site';
 import Wordmark from './Wordmark.astro';
 ---
@@ -10,8 +11,8 @@ import Wordmark from './Wordmark.astro';
         <p>{site.regions.join(' · ')}</p>
       </div>
       <nav aria-label="Footer navigation">
-        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
-        <a href="/consultations/">Consultations</a>
+        {navigation.map(({ href, label }) => <a href={sitePath(href)}>{label}</a>)}
+        <a href={sitePath('/consultations/')}>Consultations</a>
       </nav>
       <div class="footer-contact">
         <p>{site.hours}</p>

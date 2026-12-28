@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingCards from '../components/BookingCards.astro';
@@ -42,7 +43,7 @@ import { site } from '../data/site';
       <h2 id="urgent-title">Received a refusal or facing a deadline?</h2>
       <p>If a deadline is close, contact an authorized professional promptly.</p>
     </div>
-    <a class="text-link" href="/refusals-and-appeals/">Refusals &amp; appeals</a>
+    <a class="text-link" href={sitePath('/refusals-and-appeals/')}>Refusals &amp; appeals</a>
   </aside>
 
   <section id="goals" class="section-space goal-section" aria-labelledby="goals-title">
@@ -52,19 +53,19 @@ import { site } from '../data/site';
           <p class="eyebrow">Services</p>
           <h2 id="goals-title">Start with your goal</h2>
         </div>
-        <a class="text-link" href="/services/">View all services</a>
+        <a class="text-link" href={sitePath('/services/')}>View all services</a>
       </div>
       <ul class="goal-grid">
         {services.map(({ id, label, summary }) => (
           <li>
-            <a class="goal-card" href={`/services/${id}/`}>
+            <a class="goal-card" href={sitePath(`/services/${id}/`)}>
               <h3>{label}</h3>
               <p>{summary}</p>
             </a>
           </li>
         ))}
         <li>
-          <a class="goal-card employer-card" href="/services/#employers">
+          <a class="goal-card employer-card" href={sitePath('/services/#employers')}>
             <h3>For employers</h3>
             <p>Prepare for a conversation about hiring or relocating workers.</p>
           </a>
@@ -79,11 +80,11 @@ import { site } from '../data/site';
         <p class="eyebrow">Destinations</p>
         <h2 id="destination-title">Where are you headed?</h2>
         <p>Explore the official immigration resources for your destination before you book.</p>
-        <a class="text-link" href="/destinations/">View all destinations</a>
+        <a class="text-link" href={sitePath('/destinations/')}>View all destinations</a>
       </div>
       <ul class="destination-list">
         {destinations.map(({ id, name, note }) => (
-          <li><a href={`/destinations/${id}/`}>{name}{note && <small>{note}</small>}</a></li>
+          <li><a href={sitePath(`/destinations/${id}/`)}>{name}{note && <small>{note}</small>}</a></li>
         ))}
       </ul>
       <Image
@@ -102,7 +103,7 @@ import { site } from '../data/site';
       <div>
         <h2 id="appointments-title">Choose a phone consultation</h2>
       </div>
-      <a class="text-link" href="/consultations/">Booking details</a>
+      <a class="text-link" href={sitePath('/consultations/')}>Booking details</a>
     </div>
     <BookingCards />
     <div class="actions booking-actions">
@@ -139,7 +140,7 @@ import { site } from '../data/site';
         <h2 id="team-title">Meet Great Lakes</h2>
         <p>Great Lakes reports {site.experience.years} years of combined immigration experience between {site.experience.team}.</p>
       </div>
-      <a class="button button-outline" href="/about/">About Great Lakes</a>
+      <a class="button button-outline" href={sitePath('/about/')}>About Great Lakes</a>
     </div>
   </section>
 </BaseLayout>

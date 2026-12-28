@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../data/site-path';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { indexable } from '../data/release.mjs';
@@ -22,7 +23,7 @@ const canonical = notFound ? null : new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <meta name="robots" content={indexable && !notFound ? 'index, follow' : 'noindex, nofollow'} />
     <meta name="theme-color" content="#0A3161" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={sitePath('/favicon.ico')} sizes="16x16 32x32 48x48" />
     {canonical && (
       <>
         <link rel="canonical" href={canonical.href} />
@@ -32,7 +33,7 @@ const canonical = notFound ? null : new URL(Astro.url.pathname, Astro.site);
         <meta property="og:site_name" content={site.name} />
         <meta property="og:locale" content="en_CA" />
         <meta property="og:url" content={canonical.href} />
-        <meta property="og:image" content={new URL('/social-preview.jpg', canonical).href} />
+        <meta property="og:image" content={new URL(sitePath('/social-preview.jpg'), canonical).href} />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
